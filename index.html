@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamento Laboratório</title>
+    <link rel="shortcut icon" href="assets/Monochrome Modern Technology Black Logo (1)-Photoroom (1).png" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" href="assets/Monochrome Modern Technology Black Logo (1)-Photoroom (1).png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!--MODAL--> 
+    
+    <div id="regras-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span class="modal-title">AVISO</span>
+        </div>
+        
+        <div class="modal-body">
+            <h3>Regras de Uso do Laboratório</h3>
+            
+            <ul>
+                <li>Proibido comer ou beber próximo aos computadores.</li>
+                <li>Não atualizar os computadores.</li>
+                <li>Salve seus arquivos em pen drive ou na nuvem - não deixe arquivos salvos no computador.</li>
+                <li>Não mexa em cabos, tomadas ou partes internas dos equipamentos.</li>
+                <li>Utilize os computadores apenas nas atividades escolares.</li>
+                <li>O uso de redes sociais, jogos e vídeos é permitido apenas com autorização.</li>
+                <li>Não é permitido entrar com mochilas.</li>
+                <li>Em caso de dúvidas ou problemas, chame o professor ou aluno responsável.</li>
+            </ul>
+        </div>
+        
+        <div class="modal-footer">
+            <button id="btn-aceitar-regras">ACEITAR E CONTINUAR</button>
+        </div>
+    </div>
+</div> 
+
+    <header class="cabecalho">
+        <div class="iema">
+            <img  src="assets/logo do iema.png" alt="logo iema">
+        </div>
+        <div class="tech">
+            <a href="https://leanding-page-iema-tech.vercel.app/">
+                <img  src="assets/Monochrome Modern Technology Black Logo (1)-Photoroom (1).png" alt="">
+
+            </a>
+           
+        </div>
+       <div class="newton">
+            <img  src="assets/Imagem do WhatsApp de 2025-04-19 à(s) 14.50.22_5df81ed7 - Copia-Photoroom.png" alt="">
+       </div>
+    </header>
+    <div class="main-container">
+    <div class="h1-texto">
+        <h1>Agendamentos</h1>
+    </div>
+   
+ <form id="agendamento-form">
+        <label for="aluno">Nome e Sobrenome do Aluno:</label>
+        <input type="text" id="aluno">
+
+        <label for="turma">Turma:</label>
+        <select id="turma" required> <optgroup label="Turma">
+                <option value="">Selecione a turma</option> 
+                <option value="100">100</option>
+                <option value="101">101</option>
+                <option value="102">102</option>
+                <option value="103">103</option>
+                <option value="200">200</option>
+                <option value="201">201</option>
+                <option value="202">202</option>
+                <option value="203">203</option>
+                <option value="300">300</option>
+                <option value="301">301</option>
+                <option value="302">302</option>
+                <option value="303">303</option>
+            </optgroup>
+        </select>
+        <label>Computadores Disponíveis:</label>
+        <div id="horarios-container"></div>
+
+        <button type="submit">Agendar</button>
+    </form>
+    </div>
+
+    <a href="agendamentos.html">Ver Agendamentos</a>
+
+    <footer>
+        <h2>Iema-Tech</h2>
+        <p>Grupo de desenvolvedores do IEMA Pleno Newton Bello, criando soluções com tecnologia para transformar nosso dia a dia escolar.
+        © 2025 Iema Tech. Todos os direitos reservados.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <script type="module" src="script.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

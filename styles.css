@@ -1,0 +1,397 @@
+/* ========================================= */
+/* 0. RESET E BOX-SIZING GLOBAL */
+/* ========================================= */
+* {
+    /* IMPEDE QUE BORDAS/PADDINGS AUMENTEM O TAMANHO DOS ELEMENTOS */
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+#H1-Tabela{
+    margin-top: 120px;
+}
+
+/* ========================================= */
+/* 1. CONFIGURAÇÃO BASE (BODY) */
+/* ========================================= */
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: #f4f7f6; /* Fundo suave */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: #1f2937;
+    margin-top: 0;
+}
+
+/* CORREÇÃO CRÍTICA: AQUI É ONDE VOCÊ ABRE ESPAÇO PARA O HEADER FIXO */
+body > .main-container:first-of-type,
+body > .tabela-container:first-of-type {
+    margin-top: 120px; 
+}
+
+
+/* ========================================= */
+/* 2. CABEÇALHO (HEADER) - CORRIGIDO */
+/* ========================================= */
+
+header {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #d4d3d3cd; 
+    z-index: 100; 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0; 
+}
+
+.cabecalho {
+    position: relative; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; 
+}
+
+.tech img { width: 100px; }
+.newton img { width: 90px; padding-top: 10px; }
+.iema img { width: 150px; }
+
+.h1-texto {
+    padding-top: 0; 
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+
+/* ========================================= */
+/* 3. CARD PRINCIPAL (FORMULÁRIO) */
+/* ========================================= */
+
+.main-container {
+    background: #ffffff;
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07); 
+    width: 90%;
+    max-width: 700px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+/* ========================================= */
+/* 4. FORMULÁRIO E INPUTS */
+/* ========================================= */
+
+form {
+    display: flex;
+    flex-direction: column;
+    width: 100%; 
+    align-items: center;
+}
+
+input, select {
+    width: 100%; 
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    transition: all 0.2s ease-in-out;
+}
+
+input:focus, select:focus {
+    background-color: #fff;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+
+/* ========================================= */
+/* 5. BOTÕES DE PC (HORÁRIOS/CONTAINER) */
+/* ========================================= */
+
+/* ========================================= */
+/* 5. BOTÕES DE PC (HORÁRIOS/CONTAINER) - CORREÇÃO FINAL DE SELEÇÃO */
+/* ========================================= */
+
+/* ========================================= */
+/* 5. BOTÕES DE PC (HORÁRIOS/CONTAINER) - CORREÇÃO DEFINITIVA DE SELEÇÃO */
+/* ========================================= */
+
+#horarios-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 15px 0;
+    padding: 5px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: visible; 
+}
+
+/* Esconde o checkbox */
+#horarios-container input[type="checkbox"] { display: none; }
+
+/* Estilo do botão/label (Base) */
+#horarios-container label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    border: 1px solid #ccc; 
+    user-select: none;
+    margin-bottom: 0;
+}
+
+/* DISPONÍVEL (Verde Suave) - Alta Especificidade */
+#horarios-container .horario-disponivel {
+    background-color: #e6f7ee; 
+    color: #1a5e37; 
+    border: 2px solid #a3e9c8; 
+}
+
+/* HOVER (Aplicado no disponível) */
+#horarios-container .horario-disponivel:hover {
+    background-color: #d1f3e0; 
+    border-color: #38c172; 
+}
+
+/* INDISPONÍVEL (Vermelho Suave) */
+#horarios-container .horario-indisponivel {
+    background-color: #f8d7da; 
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+    opacity: 0.6;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* 🎯 ESTADO SELECIONADO (VERDE ESCURO) 🎯 */
+/* Seletor super forte para vencer qualquer classe/hover. */
+/* Garantimos que a cor de fundo e borda sejam aplicadas *sempre* que o input estiver checado. */
+#horarios-container input[type="checkbox"]:checked + label {
+    background-color: #1a5e37 !important; /* FORÇA A COR ESCURA */ 
+    color: #ffffff !important; /* FORÇA O TEXTO BRANCO */
+    border-color: #0a461e !important; /* FORÇA A BORDA ESCURA */
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3); 
+}
+
+/* ========================================= */
+/* 6. TABELA DE AGENDAMENTOS (CONSOLIDADO E FINAL) */
+/* ========================================= */
+
+.tabela-container {
+    /* É O CARD QUE CONTÉM A TABELA: LIMITADO E CENTRALIZADO */
+    width: 90%; 
+    max-width: 900px; 
+    margin: 40px auto; 
+    
+    /* Estilo de Card */
+    background: #ffffff;
+    padding: 25px; 
+    border-radius: 12px; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); 
+    box-sizing: border-box; 
+    
+    /* Permite rolar a tabela em telas pequenas */
+    overflow-x: auto; 
+}
+
+#tabela-agendamentos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px; 
+}
+
+#tabela-agendamentos th, 
+#tabela-agendamentos td {
+    padding: 15px 18px; 
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Estilo do Cabeçalho */
+#tabela-agendamentos th {
+    background-color: #f1f5f9; 
+    color: #1f2937;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* Estilo de Zebra (listras) */
+#tabela-agendamentos tr:nth-child(even) {
+    background-color: #f7f9fb; 
+}
+
+/* Efeito de Hover */
+#tabela-agendamentos tr:hover {
+    background-color: #eef1f5; 
+}
+
+/* Estilo da Última Coluna (Computador Agendado) */
+#tabela-agendamentos td:last-child {
+    font-weight: 600;
+    color: #007bff; 
+}
+
+/* Remove borda da última linha */
+#tabela-agendamentos tr:last-child td {
+    border-bottom: none;
+}
+
+/* --- RESPONSIVIDADE DA TABELA --- */
+
+@media (max-width: 768px) {
+    .tabela-container {
+        padding: 15px; 
+    }
+}
+
+@media (max-width: 650px) {
+    #tabela-agendamentos {
+        min-width: unset; 
+    }
+    
+    #tabela-agendamentos th,
+    #tabela-agendamentos td {
+        padding: 12px 10px; 
+        font-size: 12px;
+    }
+}
+
+
+/* ========================================= */
+/* 7. OUTROS ELEMENTOS (BOTÕES, FOOTER) */
+/* ========================================= */
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+footer {
+    margin-top: auto; 
+    padding: 20px 10px;
+    text-align: center;
+    color: #302e2e;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    width: 100%;
+}
+
+
+/* ========================================= */
+/* 8. MODAL DE REGRAS - CORREÇÃO FINAL */
+/* ========================================= */
+
+#regras-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999; 
+    background-color: rgba(0, 0, 0, 0.7); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    overflow-y: auto; 
+    padding: 20px; 
+    box-sizing: border-box; 
+}
+
+/* Estilo do CARD (Conteúdo) do Modal */
+.modal-content {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-height: 90vh; 
+    overflow-y: auto;
+}
+
+/* Formatação do conteúdo */
+.modal-content h2 {
+    color: #007bff;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-content ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding: 0;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+#btn-aceitar-regras {
+    margin-top: 25px;
+    width: 100%;
+}
+
+
+/* ========================================= */
+/* 9. MEDIA QUERIES GERAIS (FINAL) */
+/* ========================================= */
+
+/* Mobile (Telas Pequenas) */
+@media (max-width: 600px) {
+    header {
+        position: fixed; 
+        height: auto;
+        padding: 5px 0;
+    }
+
+    body > .main-container:first-of-type,
+    body > .tabela-container:first-of-type {
+        margin-top: 100px;
+    }
+
+    #horarios-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        padding: 8px;
+    }
+}
